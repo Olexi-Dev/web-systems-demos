@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suite de Demos · Sistemas Web</title>
+  <meta name="description" content="Catálogo interactivo de 5 sistemas web locales sin registro ni backend: pedidos, punto de venta, reservas, CRM y taller técnico.">
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(location.search);
+        var q = p.get('lang');
+        var lang = q === 'en' ? 'en' : q === 'es' ? 'es' : (localStorage.getItem('hub_v1_lang') === 'en' ? 'en' : 'es');
+        document.documentElement.lang = lang;
+        var theme = localStorage.getItem('hub_v1_theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/shared.css">
+  <link rel="stylesheet" href="./hub.css">
+</head>
+<body>
+  <header class="hub-topbar" id="hub-topbar"></header>
+  <main class="hub-main" id="app-root"></main>
+  <footer class="hub-footer" id="hub-footer"></footer>
+  <script src="./assets/shared.js"></script>
+  <script src="./hub.js"></script>
+</body>
+</html>
