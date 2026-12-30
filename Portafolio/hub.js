@@ -1,3 +1,4 @@
+// Ubicación: hub.js
 (function () {
   'use strict';
 
@@ -9,53 +10,65 @@
   const footerRoot = document.getElementById('hub-footer');
 
   const FILTERS = [
-    { id: 'all', es: 'Todas (5)', en: 'All (5)' },
+    { id: 'all', es: 'Todos (5)', en: 'All (5)' },
     { id: 'sales', es: 'Ventas y pedidos', en: 'Sales & Orders' },
     { id: 'ops', es: 'Agenda y taller', en: 'Booking & Repair' },
-    { id: 'crm', es: 'Seguimiento CRM', en: 'CRM Pipeline' }
+    { id: 'crm', es: 'Gestión CRM', en: 'CRM Pipeline' }
   ];
 
   const UI = {
-    brand: { es: 'Suite de Demos', en: 'Demo Suite' },
-    badge: { es: '5 Web Apps', en: '5 Web Apps' },
-    eyebrow: { es: 'Catálogo interactivo · Vista en vivo', en: 'Interactive catalog · Live preview' },
+    pageTitle: {
+      es: 'Sistemas Web · Catálogo Interactivo',
+      en: 'Web Systems · Interactive Catalog'
+    },
+    metaDesc: {
+      es: 'Catálogo interactivo de 5 sistemas web de gestión comercial y operativa: pedidos, inventario y caja, agenda de turnos, CRM y órdenes de taller.',
+      en: 'Interactive catalog of 5 business web systems for sales and operations: orders, inventory & POS, bookings, CRM, and repair tracking.'
+    },
+    brand: { es: 'Sistemas Web', en: 'Web Systems' },
+    badge: { es: '5 Demos en vivo', en: '5 Live Demos' },
+    eyebrow: {
+      es: 'Portafolio interactivo · Vista previa funcional',
+      en: 'Interactive portfolio · Functional preview'
+    },
     heroTitle: {
-      es: 'Sistemas web listos para probar en tu navegador',
-      en: 'Web systems ready to test in your browser'
+      es: 'Sistemas web interactivos para gestión comercial y operativa',
+      en: 'Interactive web systems for sales and daily operations'
     },
     heroSub: {
-      es: 'Explora 5 aplicaciones enfocadas en operación real de negocios. Cambia entre modo claro/oscuro, idioma y salta de una demo a otra desde el menú superior Demos ▾.',
-      en: 'Explore 5 apps built around real business workflows. Toggle light/dark theme, language, and jump directly between apps using the top Demos ▾ menu.'
+      es: 'Explora 5 soluciones diseñadas para flujos reales de negocio: pedidos, inventario, reservas, CRM y taller técnico. Cambia tema, idioma y navega entre aplicaciones desde el menú superior.',
+      en: 'Explore 5 solutions built for real business workflows: orders, inventory, bookings, CRM, and repair tracking. Switch theme, language, and move between apps from the top menu.'
     },
     chips: {
-      es: ['100% local en navegador', 'Sin registro ni pagos', 'Móvil y escritorio'],
-      en: ['100% local in browser', 'No sign-up required', 'Mobile & desktop']
+      es: ['Ejecución local en navegador', 'Sin registro ni instalación', 'Móvil y escritorio'],
+      en: ['Runs locally in browser', 'No sign-up or setup', 'Mobile & desktop']
     },
-    openDemo: { es: 'Abrir demo', en: 'Open demo' },
-    infoTitle: { es: 'Cómo probar esta suite', en: 'How to test this suite' },
+    openDemo: { es: 'Probar sistema', en: 'Launch preview' },
+    infoBadge: { es: 'Guía rápida', en: 'Quick guide' },
+    infoTitle: { es: 'Cómo evaluar este catálogo', en: 'How to evaluate this catalog' },
     infoItems: {
       es: [
-        ['Salto rápido:', ' dentro de cada app usa el botón Demos ▾ arriba a la izquierda para ir directo a las otras 4.'],
-        ['Datos editables:', ' crea registros, filtros o recibos libremente; todo queda en localStorage de tu dispositivo.'],
-        ['Reiniciar:', ' cada sistema incluye el botón Reiniciar para volver a sus datos de ejemplo en un clic.'],
-        ['WhatsApp y pagos:', ' son simulaciones seguras; no se envían mensajes ni cobros reales.']
+        ['Navegación directa:', ' dentro de cada sistema, usa el menú superior para cambiar al instante entre las 5 aplicaciones.'],
+        ['Edición libre:', ' agrega registros, aplica filtros o genera comprobantes; tus cambios se conservan en el almacenamiento local de tu navegador.'],
+        ['Restablecer entorno:', ' pulsa Reiniciar dentro de cada aplicación para restaurar los datos iniciales de ejemplo en un clic.'],
+        ['Mensajes y cobros:', ' operan en modo simulación segura; no se realizan envíos ni transacciones reales.']
       ],
       en: [
-        ['Quick switch:', ' inside any app, use the top-left Demos ▾ button to jump directly to the other 4.'],
-        ['Editable data:', ' create records, test filters or receipts freely; everything stays in your browser storage.'],
-        ['Reset:', ' each app includes a Reset button to restore sample seed data in one click.'],
-        ['WhatsApp & payments:', ' safe local previews only; no real messages or charges are triggered.']
+        ['Direct switching:', ' inside any system, use the top dropdown menu to jump instantly between all 5 apps.'],
+        ['Full interaction:', ' add records, test filters, or generate receipts; all changes stay locally in your browser storage.'],
+        ['Reset environment:', ' click Reset inside any app to restore the original sample dataset in one click.'],
+        ['Messages & payments:', ' run in safe preview mode; no real messages or financial transactions are sent.']
       ]
     },
     infoNote: {
-      es: 'Aviso: entorno estático de demostración. Para uso en producción con varios dispositivos se conecta a backend y base de datos.',
-      en: 'Note: static demonstration environment. Production multi-device deployments connect to a real backend and database.'
+      es: 'Entorno de evaluación en el navegador. La implementación en producción para equipos y múltiples dispositivos integra servidor backend y base de datos dedicada.',
+      en: 'Browser-based evaluation environment. Production deployments for teams and multiple devices run on a dedicated backend server and database.'
     },
     footer: {
-      es: 'Demos interactivas locales · Sin registro, sin backend y sin envío real de mensajes o pagos.',
-      en: 'Interactive local demos · No sign-up, no backend, and no real messages or payments sent.'
+      es: 'Catálogo interactivo de sistemas web · Entorno local de evaluación sin registro, envíos ni cobros reales.',
+      en: 'Interactive web systems catalog · Local evaluation environment with no sign-up, real messages, or live payments.'
     },
-    backTop: { es: '↑ Subir', en: '↑ Back to top' }
+    backTop: { es: '↑ Volver arriba', en: '↑ Back to top' }
   };
 
   let activeFilter = 'all';
@@ -138,7 +151,7 @@
       class: 'btn btn-ghost btn-sm lang-toggle-btn',
       title: lang === 'es' ? 'Switch to English' : 'Cambiar a Español',
       'aria-label': lang === 'es' ? 'Switch language to English' : 'Cambiar idioma a Español',
-      onClick: () => S.toggleLang() // renderAll(false) corre una sola vez vía hub:langchange
+      onClick: () => S.toggleLang()
     }, ICONS.globe(15), lang.toUpperCase());
 
     themeBtnRef = el('button', {
@@ -171,7 +184,7 @@
     const mainHref = S.buildDemoUrl(`./demos/${demo.slug}/index.html`, lang);
 
     const shotWrap = el('a', {
-      href: mainHref, class: 'hub-shot', 'aria-label': `${UI.openDemo[lang]} ${demo.title}`
+      href: mainHref, class: 'hub-shot', 'aria-label': `${UI.openDemo[lang]}: ${demo.title}`
     });
     const img = el('img', {
       class: 'hub-shot-img',
@@ -234,7 +247,7 @@
       style: { '--reveal-delay': `${delayMs}ms` }
     },
       el('div', { class: 'hub-info-body' },
-        el('span', { class: 'hub-niche', style: { '--demo-accent': 'var(--hub-text)' } }, 'Info'),
+        el('span', { class: 'hub-niche', style: { '--demo-accent': 'var(--hub-text)' } }, UI.infoBadge[lang]),
         el('h2', { class: 'hub-card-title' }, UI.infoTitle[lang]),
         el('ul', { class: 'hub-info-list' },
           ...UI.infoItems[lang].map(([bold, rest]) => el('li', {}, el('strong', {}, bold), rest))
@@ -269,7 +282,7 @@
 
     const wrap = el('div', { class: 'hub-wrap', id: 'top' },
       hero,
-      el('nav', { class: 'hub-filters', 'aria-label': S.t('Filtrar demos', 'Filter demos') },
+      el('nav', { class: 'hub-filters', 'aria-label': S.t('Filtrar sistemas', 'Filter systems') },
         ...FILTERS.map((f) => el('button', {
           type: 'button',
           class: `hub-filter-btn ${activeFilter === f.id ? 'is-active' : ''}`,
@@ -303,7 +316,10 @@
   }
 
   function renderAll(runReveal = true) {
-    document.title = S.t('Suite de Demos · Sistemas Web', 'Demo Suite · Web Systems');
+    const lang = S.getLang();
+    document.title = UI.pageTitle[lang];
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', UI.metaDesc[lang]);
     renderTopbar();
     renderMain(runReveal);
     renderFooter();
