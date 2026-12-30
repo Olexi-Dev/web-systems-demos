@@ -1,4 +1,3 @@
-// Ubicación: hub.js
 (function () {
   'use strict';
 
