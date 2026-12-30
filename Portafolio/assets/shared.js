@@ -122,6 +122,10 @@
     'Demos': 'Demos'
   };
 
+  const CHROME_EN_LOWER = Object.fromEntries(
+    Object.entries(CHROME_EN_MAP).map(([k, v]) => [k.toLowerCase(), v])
+  );
+
   function deepClone(val) {
     if (val === undefined) return undefined;
     try {
@@ -291,8 +295,11 @@
     const q = getParam('lang', '');
     if (q === 'en' || q === 'es') return q;
     try {
-      return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'es';
-    } catch { return 'es'; }
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'en' || saved === 'es') return saved;
+    } catch { /* noop */ }
+    const nav = (navigator.language || '').toLowerCase();
+    return nav.startsWith('en') ? 'en' : 'es';
   }
   function applyLang(lang) {
     const next = lang === 'en' ? 'en' : 'es';
@@ -315,7 +322,8 @@
   }
   function trChrome(text) {
     if (getLang() !== 'en' || !text) return text;
-    return CHROME_EN_MAP[text] || text;
+    const clean = String(text).trim();
+    return CHROME_EN_MAP[clean] || CHROME_EN_LOWER[clean.toLowerCase()] || text;
   }
   function getDemoCatalog() {
     return deepClone(DEMO_CATALOG);
@@ -357,7 +365,10 @@
   window.addEventListener('storage', (e) => {
     if (e.key === THEME_KEY) applyTheme(getTheme());
     if (e.key === LANG_KEY) {
-      const next = applyLang(getLang());
+      const next = (e.newValue === 'en' || e.newValue === 'es')
+        ? applyLang(e.newValue)
+        : applyLang(getLang());
+      setQueryParams({ lang: next });
       window.dispatchEvent(new CustomEvent('hub:langchange', { detail: { lang: next } }));
     }
   });
@@ -697,7 +708,8 @@
     const destPreview = el('div', { class: 'field-hint' });
     const phoneInput = el('input', {
       type: 'tel', inputMode: 'tel', class: 'input', id: 'wa-demo-phone',
-      placeholder: t('Ej: 584121234567', 'Ex: 15551234567'), value: sanitizeDigits(initialPhone),
+      placeholder: t('Código país + dígitos de prueba', 'Country code + sample digits'),
+      value: sanitizeDigits(initialPhone),
       onInput: () => updateDest()
     });
 
