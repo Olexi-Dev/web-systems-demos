@@ -2,11 +2,32 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=./Portafolio/">
-  <script>location.replace('./Portafolio/' + location.search + location.hash);</script>
-  <title>Suite de Demos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistemas Web · Catálogo Interactivo</title>
+  <meta name="description" content="Catálogo interactivo de 5 sistemas web de gestión comercial y operativa: pedidos, inventario y caja, agenda de turnos, CRM y órdenes de taller.">
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(location.search);
+        var q = p.get('lang');
+        var saved = localStorage.getItem('hub_v1_lang');
+        var nav = (navigator.language || '').toLowerCase();
+        var lang = (q === 'en' || q === 'es') ? q
+          : (saved === 'en' || saved === 'es') ? saved
+          : (nav.startsWith('en') ? 'en' : 'es');
+        if (lang === 'en') {
+          document.documentElement.lang = 'en';
+          document.title = 'Web Systems · Interactive Catalog';
+        }
+      } catch (e) {}
+      location.replace('./Portafolio/' + location.search + location.hash);
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=./Portafolio/">
+  </noscript>
 </head>
 <body>
-  <p><a href="./Portafolio/">Abrir Suite de Demos</a></p>
+  <p><a href="./Portafolio/">Abrir Sistemas Web · Catálogo Interactivo</a></p>
 </body>
 </html>
